@@ -71,6 +71,7 @@ Although specifying tool allow/deny lists got simpler, the new Azure AI Gateway 
 I opened [Azure/aigateway issue 86](https://github.com/Azure/aigateway/issues/86) to request anonymous access.
 
 _(Also, while testing actually using this in an LLM-based coding assistant, I noticed the authentication that AI Gateway does enforce doesn't actually work with coding assistants.  Luckily, [Azure/aigateway issue 84](https://github.com/Azure/aigateway/issues/84) was already open about that problem.)_
+* _(Related:  [Sanjay Singh's doing cool work trying to get an Azure-based AI gateway to sit nicely in front of the Azure DevOps remote MCP server](https://github.com/san360/azdevopsmcp).)_
 
 ## Misc. MCP security interesting links
 
