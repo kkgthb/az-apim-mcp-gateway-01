@@ -148,13 +148,13 @@ describe.skipIf(!MSLEARN_MCP_GATEKEPT_BASE_URL)("Gated AI Gateway MCP tool serve
     expect(result.isError).not.toBe(true);
   });
 
-  it("microsoft_code_sample_search is hard-blocked with a 404 not found error", async () => {
+  it("microsoft_code_sample_search is hard-blocked with a 400 unknown tool error", async () => {
     const error = await expectToolCallError(client, "microsoft_code_sample_search", {
       query: "azapi_resource example",
       language: "terraform",
     });
-    expect(error.code).toBe(404);
-    expect(error.message).toContain("Resource not found");
+    expect(error.code).toBe(400);
+    expect(error.message).toContain("Unknown tool");
   });
 });
 

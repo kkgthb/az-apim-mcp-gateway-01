@@ -7,7 +7,7 @@ resource "random_string" "ai_gateway_name_suffix" {
 }
 
 resource "azapi_resource" "ai_gateway" {
-  type      = "Microsoft.ApiManagement/aigateways@2025-09-01-preview"
+  type      = "Microsoft.ApiManagement/aigateways@2026-11-01"
   name      = "aigw${random_string.ai_gateway_name_suffix.result}"
   parent_id = var.resource_group.id
   location  = var.resource_group.location
