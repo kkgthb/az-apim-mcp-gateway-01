@@ -68,6 +68,10 @@ Although specifying tool allow/deny lists got simpler, the new Azure AI Gateway 
    * Which means you're throwing potentially-good-for-an-hour JWTs into the memory space of potentially leaky _(or potentially targeted by credential harvester endpoint infections like the Sha1-Hulud VSCode extensions)_ MCP clients/harnesses.
    * And for absolutely no reason at all _(that is, to access MCP servers that don't even require authentication)_.
 
+I opened [Azure/aigateway issue 86](Azure/aigateway#86) to request anonymous access.
+
+_(Also, while testing actually using this in an LLM-based coding assistant, I noticed the authentication that AI Gateway does enforce doesn't actually work with coding assistants.  Luckily, [Azure/aigateway issue 84](https://github.com/Azure/aigateway/issues/84) was already open about that problem.)_
+
 ## Misc. MCP security interesting links
 
 * [OWASP MCP security top 10 misconfigurations](https://owasp.org/projects/mcp-top-10)
