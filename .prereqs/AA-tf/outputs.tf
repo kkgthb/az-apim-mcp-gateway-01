@@ -6,7 +6,7 @@ output "ai_gateway" {
   value = module.ai_gateway.ai_gateway
 }
 
-output "mcp_server_gateway_url" {
+output "mslearn_mcp_server_gatewayed_url" {
   description = "Assigned runtime URL of the gated Microsoft Learn MCP tool server."
-  value       = module.mcplimiterdemo.gateway_url
+  value       = module.mcplimiterdemo.mslearn_gatewayed_url
 }

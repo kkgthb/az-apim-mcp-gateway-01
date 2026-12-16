@@ -34,8 +34,7 @@ resource "azapi_resource" "mslearn_mcp_tool_server" {
   response_export_values    = ["*"]
   schema_validation_enabled = false
 }
-
-resource "azapi_resource" "rbac_assignment" {
+resource "azapi_resource" "rbac_assignment_mslearnmcp" {
   type = "Microsoft.Authorization/roleAssignments@2022-04-01"
   # The name MUST be a valid, unique GUID. 
   # uuidv5 guarantees consistency so it doesn't try to recreate on every run.

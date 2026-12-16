@@ -6,6 +6,12 @@ provider "azapi" {
   subscription_id = var.az_sub_id
 }
 
+# Configure the AzureAD (Entra) provider
+provider "azuread" {
+  alias     = "demo"
+  tenant_id = var.entra_tenant_id
+}
+
 # Configure the AzureRM provider
 provider "azurerm" {
   features {}

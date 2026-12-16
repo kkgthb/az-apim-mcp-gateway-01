@@ -28,6 +28,7 @@ import { env } from "node:process";
 const MSLEARN_MCP_DIRECT_BASE_URL = "https://learn.microsoft.com/api/mcp";
 const MSLEARN_MCP_GATEKEPT_BASE_URL = env.MSLEARN_MCP_GATEKEPT_BASE_URL;
 const MSLEARN_MCP_GATEKEPT_BEARER_TOKEN = env.MSLEARN_MCP_GATEKEPT_BEARER_TOKEN;
+const ADO_MCP_RAW_BEARER_TOKEN = env.ADO_MCP_RAW_BEARER_TOKEN;
 
 async function connect(baseUrl: string, bearerToken?: string): Promise<{ client: Client; transport: StreamableHTTPClientTransport }> {
   const transport = new StreamableHTTPClientTransport(
@@ -165,3 +166,41 @@ if (!MSLEARN_MCP_GATEKEPT_BASE_URL) {
     "Set it to the mcp_server_gateway_url Terraform output (see the header comment in this file) to run those tests.",
   );
 }
+
+describe("Direct ADO MCP tool server", () => {
+  let client: Client;
+  let transport: StreamableHTTPClientTransport;
+
+  beforeAll(async () => {
+    if (!ADO_MCP_RAW_BEARER_TOKEN) {
+      throw new Error("ADO_MCP_RAW_BEARER_TOKEN is required to authenticate into the ADO MCP server directly.");
+    }
+    ({ client, transport } = await connect("https://mcp.dev.azure.com", ADO_MCP_RAW_BEARER_TOKEN));
+  });
+
+  afterAll(async () => {
+    if (transport) {
+      await transport.close();
+    }
+  });
+
+  it("tools/list exposes the expected tools for the raw ADO bearer token scope", async () => {
+    const { tools } = await client.listTools();
+    const toolNames = tools.map((t) => t.name);
+
+    expect(toolNames).toContain("core_list_orgs"); // Should be part of ".default", which is what the PowerShell currently logs in as
+  });
+
+  it("core_list_orgs succeeds when called directly", async () => {
+    const result = await client.callTool({
+      name: "core_list_orgs",
+      arguments: {},
+    });
+
+    expect(result).toBeDefined();
+    expect(result.isError).not.toBe(true);
+    const the_orgs = JSON.parse(result.content[0].text) // TODO:  sloppy return value assumptions; fix
+    expect(the_orgs.length).toBeGreaterThan(0); // In this particular tenant, yes, I have access to at least 1 ADO org
+  });
+
+});
