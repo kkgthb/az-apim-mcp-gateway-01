@@ -1,12 +1,4 @@
-locals {
-  allowed_tools = [
-    "microsoft_docs_search",
-    "microsoft_docs_fetch",
-  ]
-  blocked_tools = [
-    "microsoft_code_sample_search",
-  ]
-}
+data "azapi_client_config" "current_azapi_login_state" {}
 
 resource "azapi_resource" "mslearn_mcp_tool_server" {
   type      = "Microsoft.ApiManagement/aigateways/workspaces/toolServers@2026-11-01"
@@ -14,11 +6,16 @@ resource "azapi_resource" "mslearn_mcp_tool_server" {
   parent_id = "${var.ai_gateway.id}/workspaces/default"
   body = {
     properties = {
-      name                 = "Microsoft Learn MCP (gated)"
-      description          = "Gated proxy of the public Microsoft Learn MCP server. Only an allow-listed subset of its tools is exposed."
-      toolServerType       = "mcp"
-      allowList            = local.allowed_tools
-      blockList            = local.blocked_tools
+      name           = "Microsoft Learn MCP (gated)"
+      description    = "Gated proxy of the public Microsoft Learn MCP server. Only an allow-listed subset of its tools is exposed."
+      toolServerType = "mcp"
+      allowList = [
+        "microsoft_docs_search",
+        "microsoft_docs_fetch",
+      ]
+      blockList = [
+        "microsoft_code_sample_search",
+      ]
       subscriptionRequired = false
       endpoints = [
         {
@@ -34,11 +31,10 @@ resource "azapi_resource" "mslearn_mcp_tool_server" {
       ]
     }
   }
-  response_export_values = ["*"]
+  response_export_values    = ["*"]
   schema_validation_enabled = false
 }
 
-data "azapi_client_config" "current_azapi_login_state" {}
 resource "azapi_resource" "rbac_assignment" {
   type = "Microsoft.Authorization/roleAssignments@2022-04-01"
   # The name MUST be a valid, unique GUID. 
